@@ -1,0 +1,6 @@
+{
+  "name": "Roket Tahun Baru Jogja 2027",
+  "description": "Perayaan pergantian tahun 2027 interaktif bernuansa Yogyakarta dengan hitung mundur WIB, roket kembang api otomatis, dan animasi partikel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

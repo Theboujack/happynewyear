@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+:root {
+  --langit: #030305;
+  --langit-kaki: #14101A;
+  --tugu-putih: #F4EFE4;
+  --tugu-bayang: #BFB4A4;
+  --tugu-emas: #D9A62E;
+  --bangunan: #B9B2A6;
+  --bangunan-gelap: #3A3638;
+  --jendela: #FFD27A;
+  --jejak-merah: #FF3B24;
+  --jejak-kuning: #FFB020;
+  --jejak-putih: #FFF4D6;
+  --lampu: #FFF1C4;
+  --pagar: #F0782A;
+  --aspal: #17120F;
+  --batu: #7A766A;
+  --emas: #F6B21A;
+  --oranye: #E87A0C;
+  --merah-roket: #D9452B;
+  --krem: #F7E7B5;
+  --botol: rgba(120, 205, 190, 0.55);
+  --sumbu: #E9C766;
+  --teks: #F6E6B8;
+  --tombol-gelap: #1F2A44;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--langit) 0%, var(--langit-kaki) 100%);
+    color: var(--teks);
+    font-family: 'Nunito', sans-serif;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-display {
+  font-family: 'Shrikhand', Georgia, serif;
+}
+
+.font-numeral {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-ui {
+  font-family: 'Nunito', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+@keyframes bridgeBeacon {
+  0%, 42% { opacity: 1; filter: drop-shadow(0 0 8px #FF5349); }
+  50%, 92% { opacity: 0.2; filter: none; }
+  100% { opacity: 1; filter: drop-shadow(0 0 8px #FF5349); }
+}
+
+@keyframes cableLightCycle {
+  0%   { stroke: var(--kabel-pink); opacity: 0.92; }
+  33%  { stroke: #FFFFFF; opacity: 0.95; }
+  66%  { stroke: var(--kabel-cyan); opacity: 0.92; }
+  100% { stroke: var(--kabel-pink); opacity: 0.92; }
+}
+
+@keyframes teplokFlicker {
+  0%, 100% { opacity: 0.92; transform: scale(1); }
+  25% { opacity: 0.78; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.06); }
+  75% { opacity: 0.84; transform: scale(0.98); }
+}
+
+@keyframes countdownPop {
+  0% { transform: scale(1.55); opacity: 0; }
+  18% { transform: scale(1); opacity: 1; }
+  72% { transform: scale(0.98); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0; }
+}
+
+@keyframes rocketVibrate {
+  0% { transform: translate(-1.8px, 0px); }
+  25% { transform: translate(1.8px, -1px); }
+  50% { transform: translate(-1.2px, 1px); }
+  75% { transform: translate(1.6px, 0.5px); }
+  100% { transform: translate(0px, -0.8px); }
+}
+
+@keyframes matchHintPulse {
+  0%, 100% { transform: translateX(0px); opacity: 0.85; }
+  50% { transform: translateX(-10px); opacity: 1; }
+}
+
+.anim-star {
+  animation: starTwinkle var(--dur, 3.5s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.anim-beacon {
+  animation: bridgeBeacon 1.6s ease-in-out infinite;
+}
+
+.anim-cable-light {
+  animation: cableLightCycle 6s linear infinite;
+}
+
+.anim-teplok {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: teplokFlicker 1.9s ease-in-out infinite;
+}
+
+.anim-countdown-pop {
+  animation: countdownPop 0.98s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-rocket-vibrate {
+  animation: rocketVibrate 0.09s linear infinite;
+}
+
+.anim-match-hint {
+  animation: matchHintPulse 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-star,
+  .anim-beacon,
+  .anim-cable-light,
+  .anim-teplok,
+  .anim-rocket-vibrate,
+  .anim-match-hint {
+    animation: none !important;
+  }
+  .anim-countdown-pop {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.text-shadow-hero {
+  text-shadow:
+    0 4px 18px rgba(3, 3, 5, 0.85),
+    0 2px 0 rgba(3, 3, 5, 0.72);
+}
+
+.glass-countdown {
+  background: rgba(18, 16, 24, 0.62);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(247, 231, 181, 0.24);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.52);
+}
